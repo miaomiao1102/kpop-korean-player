@@ -421,13 +421,18 @@ examples最多3条；versus没有真实易混就null不硬凑；contractions无�
       // Track-change wash (user 2027-01-01): new background colour
       // spreads from the centre like water, soft wobbling edge,
       // instead of a plain cross-fade.
-      vec2 washD = vec2((sceneUv.x - uStirCenter.x) * uAspect, sceneUv.y - uStirCenter.y);
-      float washR = length(washD);
-      float washTheta = atan(washD.y, washD.x);
-      float washEdge = uBgMix * 1.35
-        + 0.035 * sin(washTheta * 5.0 - uBgMix * 22.0);
-      float washMix = 1.0 - smoothstep(washEdge - 0.16, washEdge + 0.02, washR);
-      vec3 col = mix(prevCol, currCol, washMix);
+      vec3 col;
+      if (uBgMix >= 0.999) {
+        col = currCol;
+      } else {
+        vec2 washD = vec2((sceneUv.x - uStirCenter.x) * uAspect, sceneUv.y - uStirCenter.y);
+        float washR = length(washD);
+        float washTheta = atan(washD.y, washD.x);
+        float washEdge = uBgMix * 1.35
+          + 0.035 * sin(washTheta * 5.0 - uBgMix * 22.0);
+        float washMix = 1.0 - smoothstep(washEdge - 0.16, washEdge + 0.02, washR);
+        col = mix(prevCol, currCol, washMix);
+      }
 
       vec3 V = vec3(0.0, 0.0, 1.0);
       vec3 L1 = normalize(vec3(-0.45, 0.65, 0.62));
