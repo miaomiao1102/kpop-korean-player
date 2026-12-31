@@ -431,6 +431,11 @@ examples最多3条；versus没有真实易混就null不硬凑；contractions无�
           + 0.012 * sin(washR * 42.0 - uBgMix * 34.0);
         float washMix = 1.0 - smoothstep(washEdge - 0.16, washEdge + 0.02, washR);
         col = mix(prevCol, currCol, washMix);
+        // Foam crest on the wash front (user 2027-01-01): bright
+        // white band riding the edge, like a wave breaking.
+        float foam = smoothstep(washEdge - 0.13, washEdge - 0.015, washR)
+          * (1.0 - smoothstep(washEdge - 0.015, washEdge + 0.035, washR));
+        col += vec3(1.0) * foam * 0.38;
       }
 
       vec3 V = vec3(0.0, 0.0, 1.0);
