@@ -413,13 +413,19 @@ examples最多3条；versus没有真实易混就null不硬凑；contractions无�
       vec2 uvB = clamp(baseUv + offset * 0.88, 0.001, 0.999);
 
       vec3 prevCol;
-      prevCol.r = texture2D(uPrevSceneTex, uvR).r;
-      prevCol.g = texture2D(uPrevSceneTex, uvG).g;
-      prevCol.b = texture2D(uPrevSceneTex, uvB).b;
       vec3 currCol;
-      currCol.r = texture2D(uSceneTex, uvR).r;
-      currCol.g = texture2D(uSceneTex, uvG).g;
-      currCol.b = texture2D(uSceneTex, uvB).b;
+      if (uBgMix < 0.999) {
+        // During the wash, skip chromatic split sampling (perf).
+        prevCol = texture2D(uPrevSceneTex, uvG).rgb;
+        currCol = texture2D(uSceneTex, uvG).rgb;
+      } else {
+        prevCol.r = texture2D(uPrevSceneTex, uvR).r;
+        prevCol.g = texture2D(uPrevSceneTex, uvG).g;
+        prevCol.b = texture2D(uPrevSceneTex, uvB).b;
+        currCol.r = texture2D(uSceneTex, uvR).r;
+        currCol.g = texture2D(uSceneTex, uvG).g;
+        currCol.b = texture2D(uSceneTex, uvB).b;
+      }
       // Track-change wash (user 2027-01-01): new background colour
       // spreads from the centre like water, soft wobbling edge,
       // instead of a plain cross-fade.
