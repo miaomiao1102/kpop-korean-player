@@ -359,12 +359,12 @@ examples最多3条；versus没有真实易混就null不硬凑；contractions无�
         float ell1 = cos(2.0 * (theta - uStirTime * 1.1));
         float ell2 = cos(2.0 * (theta + uStirTime * 1.7) + 1.3);
         float peakR = 0.21 + 0.07 * sin(uStirTime * 4.9)
-                    + 0.055 * ell1 + 0.035 * ell2;
+                    + 0.075 * ell1 + 0.050 * ell2;
         peakR = max(peakR, 0.08);
-        float env = smoothstep(0.06, peakR, r) * exp(-max(r - peakR, 0.0) * 2.35);
+        float env = smoothstep(max(peakR - 0.055, 0.03), peakR, r) * exp(-max(r - peakR, 0.0) * 4.4);
         // Wave strength also rides the ellipses: stronger along the
         // long axes, calmer between them, never fully regular.
-        env *= 0.82 + 0.30 * ell1 + 0.18 * ell2;
+        env *= 0.78 + 0.42 * ell1 + 0.26 * ell2;
         float edge = min(min(vUv.x, 1.0 - vUv.x), min(vUv.y, 1.0 - vUv.y));
         env *= smoothstep(0.0, 0.06, edge);
 
@@ -384,19 +384,19 @@ examples最多3条；versus没有真实易混就null不硬凑；contractions无�
 
         // Slow clockwise trailing vortex spirals + expanding concentric water ripples.
         // Commensurate angular speeds (1.0 / 0.7 / 0.9 rad/s) wrap seamlessly at 20*pi.
-        float p1 = r * 40.0 - uStirTime * 9.8 + theta;
-        float p2 = r * 58.0 - uStirTime * 7.1 + theta * 2.0;
-        float p3 = r * 32.0 - uStirTime * 8.9;
+        float p1 = r * 72.0 - uStirTime * 9.8 + theta;
+        float p2 = r * 98.0 - uStirTime * 7.1 + theta * 2.0;
+        float p3 = r * 56.0 - uStirTime * 8.9;
 
         float hStir = (0.50 * sin(p1) + 0.20 * sin(p2) + 0.30 * sin(p3)) * env;
         float gRad = (0.50 * cos(p1) + 0.22 * cos(p2) + 0.28 * cos(p3)) * env;
         float gTan = (0.50 * cos(p1) + 0.44 * cos(p2)) * env * (0.045 / max(r, 0.14));
         vec2 gradDown = er * gRad + et * gTan;
 
-        float stirSlope = 0.058 * uStirAmt;
+        float stirSlope = 0.034 * uStirAmt;
         dx += gradDown.x * stirSlope;
         dy += -gradDown.y * stirSlope;
-        curv += -hStir * 0.060 * uStirAmt;
+        curv += -hStir * 0.036 * uStirAmt;
       }
 
       float normalStr = 3.6 * uRefractStr;
