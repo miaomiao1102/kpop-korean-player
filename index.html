@@ -427,9 +427,8 @@ examples最多3条；versus没有真实易混就null不硬凑；contractions无�
       } else {
         vec2 washD = vec2((sceneUv.x - uStirCenter.x) * uAspect, sceneUv.y - uStirCenter.y);
         float washR = length(washD);
-        float washTheta = atan(washD.y, washD.x);
         float washEdge = uBgMix * 1.35
-          + 0.035 * sin(washTheta * 5.0 - uBgMix * 22.0);
+          + 0.012 * sin(washR * 42.0 - uBgMix * 34.0);
         float washMix = 1.0 - smoothstep(washEdge - 0.16, washEdge + 0.02, washR);
         col = mix(prevCol, currCol, washMix);
       }
