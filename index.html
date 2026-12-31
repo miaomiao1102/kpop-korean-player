@@ -428,7 +428,18 @@ examples最多3条；versus没有真实易混就null不硬凑；contractions无�
       } else {
         vec2 washD = vec2((sceneUv.x - uWashCenter.x) * uAspect, sceneUv.y - uWashCenter.y);
         float washR = length(washD);
+        // Irregular front (user 2027-01-01): radius wobbles by
+        // direction harmonics, no atan needed.
+        vec2 washDir = washD / max(washR, 0.0001);
+        float wc = washDir.x;
+        float ws = washDir.y;
+        float cos3 = wc * (4.0 * wc * wc - 3.0);
+        float sin4 = 4.0 * ws * wc * (wc * wc - ws * ws);
+        float cos5 = wc * (16.0 * wc * wc * wc * wc - 20.0 * wc * wc + 5.0);
         float washEdge = uBgMix * 0.98
+          + 0.055 * cos3 * sin(uBgMix * 6.0 + 1.0)
+          + 0.040 * sin4 * cos(uBgMix * 5.0)
+          + 0.028 * cos5 * sin(uBgMix * 8.0 + 2.0)
           + 0.012 * sin(washR * 42.0 - uBgMix * 34.0);
         float washMix = 1.0 - smoothstep(washEdge - 0.16, washEdge + 0.02, washR);
         col = mix(prevCol, currCol, washMix);
