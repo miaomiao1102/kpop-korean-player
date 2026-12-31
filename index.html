@@ -358,13 +358,15 @@ examples最多3条；versus没有真实易混就null不硬凑；contractions无�
         // are multiples of 0.1 so it wraps seamlessly at 20*pi.
         float ell1 = cos(2.0 * (theta - uStirTime * 1.1));
         float ell2 = cos(2.0 * (theta + uStirTime * 1.7) + 1.3);
+        float ell3 = cos(2.0 * (theta - uStirTime * 2.3) + 2.6);
+        float ell4 = cos(2.0 * (theta + uStirTime * 2.9) + 4.1);
         float peakR = 0.21 + 0.07 * sin(uStirTime * 4.9)
-                    + 0.075 * ell1 + 0.050 * ell2;
+                    + 0.075 * ell1 + 0.050 * ell2 + 0.032 * ell3 + 0.020 * ell4;
         peakR = max(peakR, 0.08);
         float env = smoothstep(max(peakR - 0.055, 0.03), peakR, r) * exp(-max(r - peakR, 0.0) * 4.4);
         // Wave strength also rides the ellipses: stronger along the
         // long axes, calmer between them, never fully regular.
-        env *= 0.78 + 0.42 * ell1 + 0.26 * ell2;
+        env *= 0.74 + 0.42 * ell1 + 0.26 * ell2 + 0.16 * ell3 + 0.10 * ell4;
         float edge = min(min(vUv.x, 1.0 - vUv.x), min(vUv.y, 1.0 - vUv.y));
         env *= smoothstep(0.0, 0.06, edge);
 
